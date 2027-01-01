@@ -30,7 +30,7 @@ h2{font-size:20px;margin:0 0 6px}p{margin:0 0 10px;line-height:1.5;max-width:65c
 </script>
 <script>
 // navn, farge, mønster
-const T={grass:['Gress','#6a9a45','n'],path:['Grussti','#a88a52','n'],water:['Vann','#3a62d8','n'],oak:['Eikeplanker','#b8945f','p'],spruce:['Granplanker','#7a5a35','p'],dark:['Mørk eik','#4a3018','p'],log:['Granstokk','#4b3620','l'],sb:['Steinmurstein','#858585','b'],cob:['Brostein','#777a7a','n'],deep:['Dypskifer','#45464b','b'],white:['Kalsitt','#e6e4dd','n'],cherry:['Kirsebærplanker','#e3b3ac','p'],clog:['Kirsebærstokk','#3b2530','l'],cleaf:['Kirsebærblader','#efa9cf','f'],wool:['Hvit ull','#eceeee','n'],red:['Rød ull','#b0302a','n'],blue:['Blå ull','#3a4fae','n'],yel:['Gul ull','#f0b92c','n'],green:['Grønn ull','#5b7f22','n'],lamp:['Lykt','#ffc766','n'],glass:['Glass','#a9d4e6','g'],hay:['Høyball','#c9a227','l'],wheat:['Hvete','#cdb045','l'],farm:['Dyrket jord','#5a3a20','n'],gold:['Gullblokk','#f7cf3c','n'],barrel:['Tønne','#86633a','p'],black:['Svart ull','#1d1d22','n']};
+const T={grass:['Gress','#6a9a45','n'],path:['Grussti','#a88a52','n'],water:['Vann','#3a62d8','n'],oak:['Eikeplanker','#b8945f','p'],spruce:['Granplanker','#7a5a35','p'],dark:['Mørk eik','#4a3018','p'],log:['Granstokk','#4b3620','l'],sb:['Steinmurstein','#858585','b'],cob:['Brostein','#777a7a','n'],deep:['Dypskifer','#45464b','b'],white:['Kalsitt','#e6e4dd','n'],cherry:['Kirsebærplanker','#e3b3ac','p'],clog:['Kirsebærstokk','#3b2530','l'],cleaf:['Kirsebærblader','#efa9cf','f'],wool:['Hvit ull','#eceeee','n'],red:['Rød ull','#b0302a','n'],blue:['Blå ull','#3a4fae','n'],yel:['Gul ull','#f0b92c','n'],green:['Grønn ull','#5b7f22','n'],lamp:['Lykt','#ffc766','n'],glass:['Glass','#a9d4e6','g'],hay:['Høyball','#c9a227','l'],wheat:['Hvete','#cdb045','l'],farm:['Dyrket jord','#5a3a20','n'],gold:['Gullblokk','#f7cf3c','n'],barrel:['Tønne','#86633a','p'],rod:['Lynavleder','#c8764f','n'],black:['Svart ull','#1d1d22','n']};
 const FB=/*FB*/[];
 let W;const K=(x,y,z)=>x+','+y+','+z;
 function S(x,y,z,t,s){W.set(K(x,y,z),[x,y,z,t,s||'f'])}
@@ -47,30 +47,30 @@ const B=[
 {n:'Markedsplass',p:[51,51],t:'Alle stiene dine møtes ved fontenen, men der er det bare gress. Et rundt torg med fire boder gir byen et tydelig sentrum. Fontenen står der den står.',s:'Hver bod kan få en landsbyboer med eget yrke, så torget blir handelsplassen din.',f(){
  disk(17,0,'grass');disk(13,0,'path');ring(13,0,'sb');ring(8,0,'sb');for(let i=9;i<=17;i++)for(let k=-1;k<=1;k++){S(i,0,k,'path');S(-i,0,k,'path');S(k,0,i,'path');S(k,0,-i,'path')}
  disk(4,0,'sb');ring(4,1,'sb');disk(3,1,'water');F(0,1,0,0,4,0,'sb');for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){S(a,4,b,'water');S(a,3,b,'water');S(a,2,b,'water')}S(0,5,0,'water');
- const c=['red','blue','yel','green'];[[-8,-8],[8,-8],[-8,8],[8,8]].forEach(([x,z],i)=>{const o=z>0?-1:1;for(const a of[-3,3])for(const b of[-2,2])F(x+a,1,z+b,x+a,b*o>0?3:4,z+b,'log','post');
+ const c=['red','blue','yel','green'];[[-8,-8],[8,-8],[-8,8],[8,8]].forEach(([x,z],i)=>{const o=z>0?-1:1;for(const a of[-3,3])for(const b of[-2,2])F(x+a,1,z+b,x+a,b*o>0?3:4,z+b,'spruce','post');
   for(let a=-2;a<=2;a++)S(x+a,1,z+2*o,a%2?'barrel':'spruce');S(x-2,1,z-2*o,'hay');S(x-1,1,z-2*o,'barrel');S(x-2,2,z-2*o,'hay');
-  for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)S(x+a,b*o>0?4:5,z+b,a%2?c[i]:'wool',b*o>0&&b*o<3?'top':'slab');S(x,3,z,'lamp','small')});
+  for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)S(x+a,b*o>0?4:5,z+b,a%2?c[i]:'wool');S(x,4,z,'lamp','small')});
  for(const[x,z]of[[4,11],[-4,11],[4,-11],[-4,-11],[11,4],[11,-4],[-11,4],[-11,-4]])lampPost(x,z);
  for(const s of[-1,1]){F(-1,1,s*6,1,1,s*6,'spruce',s>0?'s+z':'s-z')}tree(14,-9);tree(-15,7)}},
 {n:'Klokketårn',p:[63,54],t:'Den store sletta til høyre for torget er tom, og alle husene i dalen er lave. Et høyt tårn gir byen en silhuett og blir lett å finne tilbake til på avstand.',s:'Bruk samme eik i veggene som på det store taket ditt, så hører de sammen. Utsiktsplattform under klokka.',f(){
  disk(12,0,'grass');F(-6,0,-6,6,0,6,'sb');F(-1,0,7,1,0,12,'path');
  walls(-4,1,-4,4,7,4,'sb');for(const x of[-5,5])for(const z of[-5,5]){F(x,1,z,x,5,z,'cob');S(x,6,z,'cob','slab')}for(const a of[-4,4])for(const b of[-4,4])F(a,1,b,a,7,b,'deep');
- for(let y=1;y<=3;y++)for(let x=-1;x<=1;x++)if(!(y==3&&x))D(x,y,4);F(-1,1,5,1,1,5,'sb','slab');S(-2,3,5,'lamp','small');S(2,3,5,'lamp','small');
+ for(let y=1;y<=3;y++)for(let x=-1;x<=1;x++)if(!(y==3&&x))D(x,y,4);F(-1,1,5,1,1,5,'sb','slab');for(const k of[-2,2]){S(k,4,5,'dark','post');S(k,3,5,'lamp','small')}
  for(const[x,z]of[[4,0],[-4,0],[0,-4]])F(x,3,z,x,5,z,'glass');sq(5,8,'dark');F(-4,8,-4,4,8,4,'dark');
  walls(-3,9,-3,3,20,3,'oak');for(const a of[-3,3])for(const b of[-3,3])F(a,9,b,a,20,b,'log');for(const y of[13])walls(-3,y,-3,3,y,3,'dark');for(const[x,z]of[[3,0],[-3,0],[0,3],[0,-3]])F(x,10,z,x,11,z,'glass');
  for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){if(a*a+b*b>11)continue;const e=a*a+b*b>8?'dark':'white',h=(a==0&&b>=0&&b<=2)||(b==0&&a>=0&&a<=1)?'black':e;const q=(a==0&&b==0)?'gold':h;S(a,17+b,4,q);S(-a,17+b,-4,q);S(4,17+b,-a,q);S(-4,17+b,a,q)}
  F(-4,21,-4,4,21,4,'dark');sq(5,21,'dark');for(let a=-4;a<=4;a++)for(const b of[-4,4]){S(a,22,b,'spruce','post');S(b,22,a,'spruce','post')}
  for(const a of[-3,3])for(const b of[-3,3])F(a,22,b,a,25,b,'log');F(0,24,0,0,25,0,'dark','post');F(0,23,0,0,23,0,'gold');
- F(-3,26,-3,3,26,3,'dark');let y=26;for(let r=4;r>=1;r--){sq(r,y,'deep');if(r<4)sq(r,y+1,'deep');if(r<4)F(-r,y,-r,r,y,r,'deep');y+=r<4?2:1}F(0,y,0,0,y+2,0,'deep');S(0,y+3,0,'gold','small');lampPost(3,9);lampPost(-3,9)}},
+ F(-3,26,-3,3,26,3,'dark');let y=26;for(let r=4;r>=1;r--){sq(r,y,'deep');if(r<4)sq(r,y+1,'deep');if(r<4)F(-r,y,-r,r,y,r,'deep');y+=r<4?2:1}F(0,y,0,0,y+2,0,'deep');S(0,y+3,0,'rod','post');lampPost(3,9);lampPost(-3,9)}},
 {n:'Vindmølle',p:[83,43],t:'Skråningen til høyre er allerede formet som trapper, perfekt til åkre. En mølle der fyller den tomme siden og synes fra hele dalen.',s:'Åkrene gir deg mat, og sultlinja di er på seks av ti. Legg lager i bunnen av mølla.',f(){
  F(-15,0,-9,15,0,12,'grass');F(-15,1,-9,15,1,3,'grass');F(-15,2,-9,15,2,-4,'grass');
  const fld=(a,b,y,c,d)=>{for(let x=a;x<=b;x++)for(let z=c;z<=d;z++){const w=x==((a+b)>>1);S(x,y,z,w?'water':'farm');if(!w)S(x,y+1,z,'wheat','crop')}};fld(-14,-7,0,6,11);fld(5,14,0,6,11);fld(8,14,1,-2,2);fld(-14,-8,1,-2,2);
  F(-1,0,5,1,0,12,'path');
  const cz=-2;for(let y=1;y<=17;y++){const r=y<6?5:y<11?4:3;if(y==6||y==11){disk(r+1,y,'dark',0,cz)}else ring(r,y,y<6?'cob':'white',0,cz)}
- for(let x=-1;x<=1;x++)for(let y=1;y<=3;y++)if(!(y==3&&x))D(x,y,3);S(-2,3,4,'lamp','small');S(2,3,4,'lamp','small');F(-1,1,4,1,1,4,'cob','slab');
+ for(let x=-1;x<=1;x++)for(let y=1;y<=3;y++)if(!(y==3&&x))D(x,y,3);for(const k of[-2,2]){S(k,4,3,'dark','post');S(k,3,3,'lamp','small')}F(-1,1,4,1,1,4,'cob','slab');
  for(const y of[8,9]){S(4,y,cz,'glass');S(-4,y,cz,'glass');S(0,y,cz+4,'glass')}ring(5,7,'spruce',0,cz,'post');
  let y=18;for(let r=4;r>=0;r--){disk(r,y,'dark',0,cz);y++;if(r<3&&r>0){disk(r,y,'dark',0,cz);y++}}
- const h=15,q=5;F(0,h,1,0,h,q,'log');for(let i=1;i<=10;i++){for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){S(a*i,h+b*i,q,'spruce','post2');if(i>2)for(let k=1;k<=2;k++)S(a*i-b*k,h+b*i+a*k,q,i==10||i==3?'spruce':'wool','thin')}}S(0,h,q,'gold');
+ const h=15,q=5;F(0,h,1,0,h,q,'log');for(let i=1;i<=10;i++){for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){S(a*i,h+b*i,q,'spruce');if(i>2)for(let k=1;k<=2;k++)S(a*i-b*k,h+b*i+a*k,q,i==10||i==3?'spruce':'wool')}}S(0,h,q,'gold');
  S(-5,1,5,'hay');S(-4,1,5,'hay');S(-5,2,5,'hay');lampPost(3,5)}},
 {n:'Steinbro og fiskehytte',p:[28,50],t:'Den lille rosa brua er fin, men elva fortjener mer. En ordentlig steinbue med lykter gir en fin inngang til byen fra skogen, og hytta gir liv langs vannet.',s:'Bytt ut den rosa brua, eller bygg denne lenger ned ved den store kulpen og behold begge.',f(){
  F(-16,0,-11,16,0,12,'grass');for(let z=-11;z<=12;z++){const o=Math.round(1.3*Math.sin(z/4));F(-7+o,0,z,7+o,0,z,'water')}
@@ -84,9 +84,9 @@ const B=[
  disk(15,0,'grass');F(-7,1,-7,7,1,7,'sb');F(-6,2,-6,6,2,6,'sb','slab');F(-1,1,8,1,1,8,'sb','s-z');F(-1,0,9,1,0,15,'path');
  let y=2;[[5,8],[4,7],[3,6]].forEach(([r,R],i)=>{F(-r,y,-r,r,y,r,'dark');walls(-r,y+1,-r,r,y+4,r,'cherry');for(const a of[-r,r])for(const b of[-r,r])F(a,y+1,b,a,y+4,b,'clog');for(let k=-1;k<=1;k++)for(const s of[-r,r]){F(k,y+2,s,k,y+3,s,'glass');F(s,y+2,k,s,y+3,k,'glass')}
   if(!i)for(let k=-1;k<=1;k++)for(let h=1;h<=3;h++)D(k,y+h,r);
-  walls(-r,y+4,-r,r,y+4,r,'clog');const ry=y+5;for(let q=R;q>=r-1;q--)sq(q,ry+Math.max(0,R-q-1),'deep');for(const a of[-R,R])for(const b of[-R,R]){S(a,ry,b,'deep');S(a,ry+1,b,'deep','slab');S(a,ry-1,b,'lamp','small')}
-  y=ry+R-r;F(-r+1,y,-r+1,r-1,y,r-1,'deep')});
- sq(1,y+1,'deep');F(0,y+1,0,0,y+2,0,'deep');F(0,y+3,0,0,y+5,0,'gold','post');S(0,y+6,0,'gold','small');
+  const ry=y+5;walls(-r,y+4,-r,r,ry+R-r-2,r,'clog');for(let q=R;q>=r-1;q--)sq(q,ry+Math.max(0,R-q-1),'deep');for(const a of[-R,R])for(const b of[-R,R]){S(a,ry,b,'deep');S(a,ry+1,b,'deep','slab');S(a,ry-1,b,'lamp','small')}
+  y=ry+R-r;F(-r+1,y-1,-r+1,r-1,y-1,r-1,'dark');F(-r+1,y,-r+1,r-1,y,r-1,'deep')});
+ sq(1,y+1,'deep');F(0,y+1,0,0,y+2,0,'deep');F(0,y+3,0,0,y+6,0,'rod','post');
  for(const x of[-3,3])F(x,1,13,x,5,13,'red');F(-4,5,13,4,5,13,'red');F(-5,6,13,5,6,13,'dark','slab');tree(-11,6);tree(11,5,4);tree(10,-8,6);tree(-10,-8,5)}}
 ];
 const v=document.getElementById('v');let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){R={fake:1,domElement:document.createElement('canvas'),shadowMap:{},setPixelRatio(){},setSize(){},render(){}};v.insertAdjacentHTML('beforeend','<img id="fb" alt="" style="width:100%;height:100%;object-fit:cover;display:block">');R.domElement.style.display='none';document.querySelector('.ctl').style.display='none'}R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;v.appendChild(R.domElement);
@@ -94,7 +94,7 @@ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,1,400);sc.add(ne
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const M={};
 for(const k in T){const[,c,p]=T[k],cv=document.createElement('canvas');cv.width=cv.height=16;const g=cv.getContext('2d'),col=new THREE.Color(c);for(let y=0;y<16;y++)for(let x=0;x<16;x++){let m=.9+rnd()*.2;if(p=='p'){m=.95+rnd()*.1;if(y%4==3)m*=.76;else if((x+(y>>2)*5)%16==0)m*=.82}if(p=='l')m=(x%3?1:.78)*(.93+rnd()*.12);if(p=='b'){m=.95+rnd()*.1;if(y%8==7||(x+(y>>3)*8)%16==15)m*=.7}if(p=='f')m=.78+rnd()*.38;if(p=='g')m=x==0||y==0||x==15||y==15?1.25:.95;const f=q=>Math.min(255,q*255*m|0);g.fillStyle=`rgb(${f(col.r)},${f(col.g)},${f(col.b)})`;g.fillRect(x,y,1,1)}const t=new THREE.CanvasTexture(cv);t.magFilter=THREE.NearestFilter;M[k]=new THREE.MeshLambertMaterial({map:t,transparent:k=='glass'||k=='water',opacity:k=='glass'?.65:k=='water'?.85:1});if(k=='lamp')M[k].emissive.set('#c97a20')}
 const box=new THREE.BoxGeometry(1,1,1);
-function parts(s){switch(s){case'slab':return[[0,-.25,0,1,.5,1]];case'top':return[[0,.25,0,1,.5,1]];case'post':case'post2':return[[0,0,0,.3,1,.3]].map(a=>s=='post2'?[0,0,0,1,1,.35]:a);case'thin':return[[0,0,0,1,1,.2]];case'small':return[[0,-.2,0,.45,.6,.45]];case'crop':return[[-.25,-.1,0,.12,.8,.9],[.25,-.1,0,.12,.8,.9]];case's+x':return[[0,-.25,0,1,.5,1],[.25,.25,0,.5,.5,1]];case's-x':return[[0,-.25,0,1,.5,1],[-.25,.25,0,.5,.5,1]];case's+z':return[[0,-.25,0,1,.5,1],[0,.25,.25,1,.5,.5]];case's-z':return[[0,-.25,0,1,.5,1],[0,.25,-.25,1,.5,.5]]}return[[0,0,0,1,1,1]]}
+function parts(s){switch(s){case'slab':return[[0,-.25,0,1,.5,1]];case'post':return[[0,0,0,.3,1,.3]];case'small':return[[0,-.2,0,.45,.6,.45]];case'crop':return[[-.25,-.1,0,.12,.8,.9],[.25,-.1,0,.12,.8,.9]];case's+x':return[[0,-.25,0,1,.5,1],[.25,.25,0,.5,.5,1]];case's-x':return[[0,-.25,0,1,.5,1],[-.25,.25,0,.5,.5,1]];case's+z':return[[0,-.25,0,1,.5,1],[0,.25,.25,1,.5,.5]];case's-z':return[[0,-.25,0,1,.5,1],[0,.25,-.25,1,.5,.5]]}return[[0,0,0,1,1,1]]}
 let G,cur=0,top_=0,yaw=.6,pit=.42,dist=50,cy=8,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,dirty=true;
 const $=i=>document.getElementById(i);
 function mesh(lim){if(G){sc.remove(G);G.children.forEach(m=>m.dispose())}G=new THREE.Group();const L={};const solid=(x,y,z)=>{const b=W.get(K(x,y,z));return b&&b[4]=='f'&&b[1]<=lim&&b[3]!='glass'&&b[3]!='water'};
@@ -103,8 +103,8 @@ function mesh(lim){if(G){sc.remove(G);G.children.forEach(m=>m.dispose())}G=new T
 function fit(){const a=v.clientWidth/460;let h=0;for(const b of W.values())h=Math.max(h,b[1]);cy=h*.42;dist=Math.max(h*1.95+16,54)*Math.max(1,1.2/a)}
 function show(i){cur=i;yaw=i==3?2.55:.6;W=new Map();B[i].f();top_=0;for(const b of W.values())top_=Math.max(top_,b[1]);$('lag').max=top_;$('lag').value=top_;$('lo').textContent='Alle '+(top_+1);mesh(top_);fit();
  if(R.fake){$('fb').src=FB[i];$('fb').alt=B[i].n}
- $('t').textContent=(i+1)+'. '+B[i].n;$('d').textContent=B[i].t;$('s').textContent=B[i].s;const c={};for(const b of W.values())if(!['grass','water','path','farm','wheat','cleaf'].includes(b[3]))c[b[3]]=(c[b[3]]||0)+1;
- $('m').innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,n])=>`<li><i style="background:${T[k][1]}"></i>${T[k][0]} <b>${n}</b></li>`).join('');
+ $('t').textContent=(i+1)+'. '+B[i].n;$('d').textContent=B[i].t;$('s').textContent=B[i].s;const c={};for(const b of W.values())if(!['grass','water','path','farm','wheat','cleaf'].includes(b[3])){const q=b[3]+'|'+(b[4]=='slab'?': heller':b[4][0]=='s'&&b[4][1]!='m'?': trapper':b[4]=='post'&&b[3]!='rod'?': gjerde':'');c[q]=(c[q]||0)+1}
+ $('m').innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([q,n])=>[...q.split('|'),n]).map(([k,f,n])=>`<li><i style="background:${T[k][1]}"></i>${T[k][0]}${f} <b>${n}</b></li>`).join('');
  document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))}
 B.forEach((b,i)=>{$('pins').insertAdjacentHTML('beforeend',`<button class="pin" data-i="${i}" aria-label="${b.n}" style="left:${b.p[0]}%;top:${b.p[1]}%">${i+1}</button>`);$('tabs').insertAdjacentHTML('beforeend',`<button data-i="${i}">${i+1}. ${b.n}</button>`)});
 document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>show(+b.dataset.i));
